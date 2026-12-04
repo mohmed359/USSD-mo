@@ -121,8 +121,15 @@ a.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;tex
 .hm{flex:1;min-width:0}.hm b{display:block;font-size:15px}.hm small{color:var(--muted);font-size:12.5px;display:block}
 .ph{direction:ltr;unicode-bidi:embed;display:inline-block}
 .again{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;font-size:13px;padding:7px 12px;cursor:pointer}
+.tg{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;width:40px;height:40px;border-radius:14px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2;backdrop-filter:blur(6px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#recent{margin:0 0 8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-weight:700;font-size:14px;padding:6px 14px;cursor:pointer}
+.chip:active{transform:scale(.96)}
+.chip.rc{direction:ltr}
 [hidden]{display:none!important}
 </style>
+<script>try{var t=localStorage.getItem('ussd_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body data-w="jawwal">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -137,6 +144,8 @@ a.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;tex
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
 </svg>
 
@@ -144,6 +153,7 @@ a.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;tex
   <svg class="i wm" aria-hidden="true"><use href="#i-wallet"/></svg>
   <div class="logo"><svg class="i"><use href="#i-wallet"/></svg></div>
   <div><h1>التحويلات وأكواد USSD</h1><p>حوّل أموالك بدون إنترنت</p></div>
+  <button class="tg" id="theme" type="button" aria-label="تبديل الوضع الفاتح والداكن"><svg class="i"><use id="themeUse" href="#i-moon"/></svg></button>
 </header>
 
 <main>
@@ -166,11 +176,13 @@ a.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;tex
       <button id="tMerchant" type="button" aria-pressed="false"><svg class="i"><use href="#i-store"/></svg>لتاجر</button>
     </div>
     <div><label for="phone">رقم الهاتف المستلم</label>
+      <div class="chips" id="recent" hidden></div>
       <div class="f"><svg class="i"><use href="#i-phone"/></svg>
         <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="05XXXXXXXX" autocomplete="off"></div></div>
     <div><label for="amount">المبلغ المراد إرساله</label>
       <div class="f"><span class="cur">₪</span>
-        <input id="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="0.00"></div></div>
+        <input id="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="0.00"></div>
+      <div class="chips" id="amts"></div></div>
     <p class="err" id="err" role="alert"></p>
     <div class="row">
       <button class="go" id="gen" type="button"><svg class="i"><use href="#i-send"/></svg>إنشاء كود USSD</button>
@@ -310,6 +322,7 @@ function fmt(t){
   } catch (e) { return ''; }
 }
 function renderHist(){
+  renderRecent();
   const ul = $('hl'); ul.textContent = '';
   $('hist').hidden = hist.length === 0;
   hist.forEach(h => {
@@ -351,7 +364,34 @@ $('clr').onclick = () => {
   clearTimeout(clrArm); clrArm = 0; $('clr').textContent = 'مسح السجل';
   hist = []; saveHist(); renderHist();
 };
+/* ===== لمسات: مبالغ سريعة، آخر الأرقام، الوضع ===== */
+function renderRecent(){
+  const box = $('recent'); box.textContent = '';
+  const seen = [];
+  for (const h of hist) { if (h.p && !seen.includes(h.p)) seen.push(h.p); if (seen.length === 3) break; }
+  box.hidden = seen.length === 0;
+  seen.forEach(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip rc'; b.textContent = p;
+    b.onclick = () => { $('phone').value = p; $('err').textContent = ''; $('result').hidden = true; };
+    box.append(b);
+  });
+}
+[10, 20, 50, 100].forEach(v => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = '₪' + v;
+  b.onclick = () => { $('amount').value = v; $('err').textContent = ''; $('result').hidden = true; };
+  $('amts').append(b);
+});
+const root = document.documentElement;
+const curDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paintTheme = () => $('themeUse').setAttribute('href', curDark() ? '#i-sun' : '#i-moon');
+$('theme').onclick = () => {
+  const n = curDark() ? 'light' : 'dark'; root.dataset.theme = n;
+  try { localStorage.setItem('ussd_theme', n); } catch (e) {}
+  paintTheme();
+};
+paintTheme();
 renderHist();
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
 </body>
 </html>
