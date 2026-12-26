@@ -191,7 +191,7 @@ body.xmas::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:non
 <header>
   <svg class="i wm" aria-hidden="true"><use href="#i-wallet"/></svg>
   <div class="logo"><svg class="i"><use href="#i-wallet"/></svg></div>
-  <div><h1>التحويلات وأكواد USSD</h1><p>حوّل أموالك بدون إنترنت</p></div>
+  <div><h1>التحويلات وأكواد USSD</h1><p>حوّل أموالك بدون إنترنت</p><p id="clock" style="font-weight:800;font-size:15px"></p></div>
   <button class="tg" id="theme" type="button" aria-label="تبديل الوضع الفاتح والداكن"><svg class="i"><use id="themeUse" href="#i-moon"/></svg></button>
 </header>
 
@@ -468,6 +468,8 @@ if (document.body.classList.contains('xmas') && !matchMedia('(prefers-reduced-mo
     <path d="M186 58l-18-6" stroke="#e02b3c" stroke-width="8" stroke-linecap="round"/></svg>`);
   document.querySelector('.santa').addEventListener('animationend', e => { if (e.animationName === 'ride') e.currentTarget.remove(); });
 }
+const tick = () => $('clock').textContent = '🕒 ' + new Date().toLocaleTimeString('ar', {hour:'numeric', minute:'2-digit', numberingSystem:'latn'}) + ' • ' + new Date().toLocaleDateString('ar-PS', {weekday:'long', day:'numeric', month:'long', year:'numeric', numberingSystem:'latn', calendar:'gregory'});
+tick(); setInterval(tick, 1000);
 paintTheme();
 renderHist();
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
