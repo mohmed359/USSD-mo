@@ -160,13 +160,8 @@ body.xmas::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:non
 @media (prefers-reduced-motion:reduce){body.xmas::after{animation:none;display:none}}
 .tile img.lg{object-fit:cover;flex:none}
 .qc img.ico{object-fit:cover}
-.santa{position:fixed;top:30%;left:0;width:260px;z-index:55;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3));
-  transform:translateX(100vw);animation:ride 6s linear .4s forwards}
-@keyframes ride{to{transform:translateX(-110%)}}
-.santa .leg{transform-box:fill-box;transform-origin:top center;animation:trot .35s ease-in-out infinite alternate}
-.santa .leg.b{animation-direction:alternate-reverse}
-@keyframes trot{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
 .simb{margin-top:6px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;border-radius:999px;font:inherit;font-size:13px;font-weight:700;padding:4px 12px;cursor:pointer;position:relative;z-index:2}
+.go[data-sim="wataniya"],.simb.wat{background:linear-gradient(135deg,#c4162f,#ef4444)}
 [hidden]{display:none!important}
 </style>
 <script>try{var t=localStorage.getItem('ussd_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -457,32 +452,13 @@ $('dial').addEventListener('click', () => {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.hidden = true, 4000);
 });
-if (document.body.classList.contains('xmas') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.body.insertAdjacentHTML('beforeend', `<svg class="santa" viewBox="0 0 260 110" aria-hidden="true">
-    <g stroke="#6b3f1f" stroke-width="7" stroke-linecap="round">
-      <path class="leg" d="M50 66v28"/><path class="leg b" d="M62 66v28"/><path class="leg b" d="M86 66v28"/><path class="leg" d="M98 66v28"/></g>
-    <g fill="#8b5429"><ellipse cx="74" cy="62" rx="33" ry="17"/><path d="M45 62 30 32l15-8 20 28z"/><path d="M45 24 14 40q-5 8 3 11l30-11z"/><path d="m36 27 2-14 8 13z"/></g>
-    <path d="M45 24q14 5 22 28l-9 2q-4-18-17-27zM105 56q22 2 16 30-6-20-18-20z" fill="#3b2110"/>
-    <circle cx="31" cy="35" r="2.5" fill="#111"/>
-    <path d="M20 47Q90 72 176 52M100 68l52 8" fill="none" stroke="#e9b949" stroke-width="2.5"/>
-    <circle cx="222" cy="42" r="20" fill="#2f6b3f"/>
-    <path d="M166 80q0-36 20-32l10 14h24q6-14 22-14v32z" fill="#c4162f"/>
-    <path d="M160 96h76q18 0 16-16M178 80v16M224 80v16" fill="none" stroke="#e9b949" stroke-width="5" stroke-linecap="round"/>
-    <path d="M178 62q2-26 18-26t18 26z" fill="#e02b3c"/>
-    <circle cx="194" cy="30" r="11" fill="#f2c4a0"/>
-    <path d="M182 33q12 6 24 0-2 22-12 22t-12-22z" fill="#fff"/>
-    <path d="M183 25q6-24 26-8l5 12-12-6z" fill="#e02b3c"/>
-    <path d="M182 24h24" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="214" cy="30" r="5" fill="#fff"/><circle cx="189" cy="30" r="1.6" fill="#111"/>
-    <path d="M186 58l-18-6" stroke="#e02b3c" stroke-width="8" stroke-linecap="round"/></svg>`);
-  document.querySelector('.santa').addEventListener('animationend', e => { if (e.animationName === 'ride') e.currentTarget.remove(); });
-}
 const tick = () => $('clock').textContent = '🕒 ' + new Date().toLocaleTimeString('ar', {hour:'numeric', minute:'2-digit', numberingSystem:'latn'}) + ' • ' + new Date().toLocaleDateString('ar-PS', {weekday:'long', day:'numeric', month:'long', year:'numeric', numberingSystem:'latn', calendar:'gregory'});
 tick(); setInterval(tick, 1000);
 function paintSim(){
   $('simAsk').hidden = !!sim; $('simBtn').hidden = !sim;
   $('simBtn').textContent = 'شريحتي: ' + (sim === 'wataniya' ? 'وطنية' : 'جوال') + ' (تغيير)';
   $('bBal').querySelector('small').textContent = jawwalMenu();
+  $('simBtn').classList.toggle('wat', sim === 'wataniya');
 }
 document.querySelectorAll('[data-sim]').forEach(b => b.onclick = () => {
   sim = b.dataset.sim;
