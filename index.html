@@ -160,8 +160,6 @@ body.xmas::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:non
 @media (prefers-reduced-motion:reduce){body.xmas::after{animation:none;display:none}}
 .tile img.lg{object-fit:cover;flex:none}
 .qc img.ico{object-fit:cover}
-.simb{margin-top:6px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;border-radius:999px;font:inherit;font-size:13px;font-weight:700;padding:4px 12px;cursor:pointer;position:relative;z-index:2}
-.go[data-sim="wataniya"],.simb.wat{background:linear-gradient(135deg,#c4162f,#ef4444)}
 [hidden]{display:none!important}
 </style>
 <script>try{var t=localStorage.getItem('ussd_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -187,15 +185,11 @@ body.xmas::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:non
 <header>
   <svg class="i wm" aria-hidden="true"><use href="#i-wallet"/></svg>
   <div class="logo"><svg class="i"><use href="#i-wallet"/></svg></div>
-  <div><h1>التحويلات وأكواد USSD</h1><p>حوّل أموالك بدون إنترنت</p><p id="clock" style="font-weight:800;font-size:15px"></p><button class="simb" id="simBtn" type="button" hidden></button></div>
+  <div><h1>التحويلات وأكواد USSD</h1><p>حوّل أموالك بدون إنترنت</p><p id="clock" style="font-weight:800;font-size:15px"></p></div>
   <button class="tg" id="theme" type="button" aria-label="تبديل الوضع الفاتح والداكن"><svg class="i"><use id="themeUse" href="#i-moon"/></svg></button>
 </header>
 
 <main>
-  <section id="simAsk" class="card" hidden style="text-align:center">
-    <b>شريحتك جوال ولا وطنية؟</b>
-    <div class="row"><button class="go" type="button" data-sim="jawwal">جوال</button><button class="go" type="button" data-sim="wataniya">وطنية</button></div>
-  </section>
   <div class="quick">
     <button class="qc bank" id="bBank" aria-pressed="false" type="button">
       <img class="ico" alt="" src="data:image/jpeg;base64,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"><span><b>بنك فلسطين</b><br><small>USSD</small></span></button>
@@ -217,7 +211,9 @@ body.xmas::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:non
     <div><label for="phone">رقم الهاتف المستلم</label>
       <div class="chips" id="recent" hidden></div>
       <div class="f"><svg class="i"><use href="#i-phone"/></svg>
-        <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="05XXXXXXXX" autocomplete="off"></div></div>
+        <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="05XXXXXXXX" autocomplete="off">
+        <button class="chip" id="pick" type="button" hidden>جهات الاتصال</button></div>
+      <div class="chips" id="picked" hidden></div></div>
     <div><label for="amount">المبلغ المراد إرساله</label>
       <div class="f"><span class="cur">₪</span>
         <input id="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="0.00"></div>
@@ -273,9 +269,7 @@ const CODES = {
 /* ================================== */
 
 const $ = id => document.getElementById(id);
-let wallet = 'jawwal', kind = 'friend', sim = null;
-try { sim = localStorage.getItem('ussd_sim'); } catch (e) {}
-const jawwalMenu = () => sim === 'wataniya' ? '*268#' : CODES.jawwal.menu;
+let wallet = 'jawwal', kind = 'friend';
 const tel = code => 'tel:' + code.replace(/#/g, '%23');
 
 function show(mode){            // transfer | bank | balance
@@ -295,9 +289,9 @@ function show(mode){            // transfer | bank | balance
     document.body.dataset.w = 'jawwal';
     $('infoUse').setAttribute('href', '#i-wallet');
     $('infoTitle').textContent = 'فحص رصيد جوال بي';
-    $('infoCode').textContent = jawwalMenu();
+    $('infoCode').textContent = CODES.jawwal.menu;
     $('infoText').textContent = 'أول مرة سيصلك رمز تحقق OTP لتفعيل الخدمة، بعدها اختر الاستعلام عن الرصيد من القائمة.';
-    $('infoDial').href = tel(jawwalMenu());
+    $('infoDial').href = tel(CODES.jawwal.menu);
   } else document.body.dataset.w = wallet;
 }
 function setWallet(w){
@@ -326,9 +320,7 @@ $('gen').onclick = () => {
   $('err').textContent = '';
   const amt = String(Math.round(a * 100) / 100);
   const w = CODES[wallet];
-  const code = wallet === 'jawwal' && sim === 'wataniya'
-    ? `*268*${kind === 'friend' ? 1 : 2}*${r}*${amt}#`
-    : w[kind](r, amt);
+  const code = w[kind](r, amt);
   $('sum').textContent = `${kind === 'friend' ? 'تحويل لصديق' : 'دفع لتاجر'} عبر ${w.name}: ₪${amt} إلى ${r}`;
   $('code').textContent = code;
   $('dial').href = tel(code);
@@ -336,7 +328,7 @@ $('gen').onclick = () => {
   const warn = $('warn');
   warn.hidden = false;
   warn.textContent = wallet === 'jawwal'
-    ? 'بعد الاتصال أدخل رمز التأكيد لإتمام العملية. إذا ما اشتغل الكود، اطلب ' + jawwalMenu() + ' واختر ' + (sim === 'wataniya' ? 'نوع العملية من القائمة' : '1 صديق أو 2 تاجر') + '، ثم رقم المستلم، ثم المبلغ، ثم رمز التأكيد.'
+    ? 'بعد الاتصال أدخل رمز التأكيد لإتمام العملية. إذا ما اشتغل الكود، اطلب *110# واختر 1 صديق أو 2 تاجر، ثم رقم المستلم، ثم المبلغ، ثم رمز التأكيد.'
     : 'بعد الاتصال أدخل الرمز السري عند الطلب ثم تأكد من اسم المستفيد قبل الإتمام.';
   $('result').hidden = false;
   $('result').scrollIntoView({behavior: 'smooth', block: 'nearest'});
@@ -454,19 +446,33 @@ $('dial').addEventListener('click', () => {
 });
 const tick = () => $('clock').textContent = '🕒 ' + new Date().toLocaleTimeString('ar', {hour:'numeric', minute:'2-digit', numberingSystem:'latn'}) + ' • ' + new Date().toLocaleDateString('ar-PS', {weekday:'long', day:'numeric', month:'long', year:'numeric', numberingSystem:'latn', calendar:'gregory'});
 tick(); setInterval(tick, 1000);
-function paintSim(){
-  $('simAsk').hidden = !!sim; $('simBtn').hidden = !sim;
-  $('simBtn').textContent = 'شريحتي: ' + (sim === 'wataniya' ? 'وطنية' : 'جوال') + ' (تغيير)';
-  $('bBal').querySelector('small').textContent = jawwalMenu();
-  $('simBtn').classList.toggle('wat', sim === 'wataniya');
+/* ===== اختيار رقم من جهات الاتصال ===== */
+function toLocal(n){
+  let d = n.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g, '').replace(/^00/, '');
+  if (/^97[02]/.test(d)) d = '0' + d.slice(3).replace(/^0/, '');
+  return d;
 }
-document.querySelectorAll('[data-sim]').forEach(b => b.onclick = () => {
-  sim = b.dataset.sim;
-  try { localStorage.setItem('ussd_sim', sim); } catch (e) {}
-  paintSim(); show('transfer');
-});
-$('simBtn').onclick = () => { $('simAsk').hidden = false; $('simAsk').scrollIntoView({behavior: 'smooth', block: 'center'}); };
-paintSim();
+const usePhone = n => { $('phone').value = n; $('err').textContent = ''; $('result').hidden = true; $('picked').hidden = true; };
+if (navigator.contacts && navigator.contacts.select) {
+  $('pick').hidden = false;
+  $('pick').onclick = async () => {
+    let list;
+    try { list = await navigator.contacts.select(['name', 'tel']); } catch (e) { return; }
+    if (!list.length) return;
+    const nums = [...new Set((list[0].tel || []).map(toLocal).filter(n => /^05\d{8}$/.test(n)))];
+    $('picked').textContent = ''; $('picked').hidden = true;
+    if (!nums.length) { $('phone').value = ''; $('result').hidden = true; $('err').textContent = 'ما في رقم جوال صالح (05) لهذا الاسم.'; return; }
+    if (nums.length === 1) return usePhone(nums[0]);
+    $('phone').value = ''; $('result').hidden = true; $('err').textContent = 'اختر الرقم المطلوب:';
+    nums.forEach(n => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip rc'; b.textContent = n;
+      b.onclick = () => usePhone(n); $('picked').append(b);
+    });
+    $('picked').hidden = false;
+  };
+}
+paintTheme();
+renderHist();
 
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
